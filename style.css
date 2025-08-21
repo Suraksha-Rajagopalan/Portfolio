@@ -1,0 +1,262 @@
+/* ---------- Base / Reset ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth; /* smooth scrolling */
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f4f4;
+    color: #333;
+    /* leave space for fixed nav */
+    padding-top: 70px;
+}
+
+/* ---------- Navbar (Bootstrap provides most styles) ---------- */
+.navbar {
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+.navbar .nav-link {
+    color: #fff !important;
+    font-weight: 600;
+}
+
+.navbar .nav-link:hover {
+    color: #ff9800 !important;
+}
+
+/* ---------- Hero / Fullpage sections ---------- */
+#hero,
+.fullpage {
+    height: calc(100vh - 70px); /* subtract nav height to avoid overflow */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 2rem;
+    overflow: hidden;
+}
+
+/* account for fixed nav when jumping to anchors */
+#hero,
+.fullpage,
+section:not(.fullpage) {
+    scroll-margin-top: 76px; /* ensure content isn't hidden behind fixed nav */
+}
+
+/* Hero background + overlay */
+#hero {
+    background: url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f")
+        no-repeat center center / cover;
+    color: white;
+}
+
+#hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 0;
+}
+
+#hero .content {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+}
+
+#hero h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+#hero p {
+    font-size: 1.15rem;
+    margin-bottom: 1rem;
+}
+
+.hero-cta {
+  display: block;
+  margin-top: 1rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* About section uses a subtle gradient and overlay for readability */
+#about {
+    background: linear-gradient(135deg, #f4f4f4, #e9ecef);
+    color: #222;
+}
+
+#about::after {
+    /* optional overlay for contrast if you add an image later */
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+#about .content {
+    position: relative; /* sits above the pseudo element */
+    z-index: 1;
+    max-width: 900px;
+}
+
+/* Skills - darker look */
+#skills {
+    background: linear-gradient(135deg, #1f2937, #3b4252);
+    color: #fff;
+}
+
+#skills .skill-title {
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+/* ---------- Sections that are not fullpage (cards, projects, contact) ---------- */
+section:not(.fullpage) {
+    padding: 2em;
+    background-color: white;
+    margin-bottom: 2em;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Projects cards
+         Keep the cards visually separate from fullpage sections */
+.card h5 {
+    font-weight: 700;
+}
+
+/* ---------- Form styles ---------- */
+form {
+    display: flex;
+    flex-direction: column;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+input,
+button,
+textarea {
+    margin: 0.5em 0;
+    padding: 0.75em;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #333;
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(51, 51, 51, 0.06);
+}
+
+button {
+    background-color: #333;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+    padding: 0.75em;
+    border-radius: 6px;
+}
+
+button:hover {
+    background-color: #555;
+}
+
+/* ---------- Footer ---------- */
+footer {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    margin-top: 2rem;
+    background: #101316;
+    color: #ddd;
+}
+
+/* Social icon group in hero */
+.social-icons {
+    display: inline-flex;
+    gap: 0.5rem;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1rem; /* space between icons and the Learn More button */
+    z-index: 2; /* keep icons above hero overlay */
+}
+
+/* Individual icon links */
+.social-icons a {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #fff; /* icons inherit color (white on hero) */
+    background: rgba(255, 255, 255, 0.06);
+    transition: background 160ms ease, transform 120ms ease,
+        box-shadow 120ms ease;
+    outline: none;
+}
+
+/* SVGs inherit link color and scale nicely */
+.social-icons a svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+}
+
+/* Hover / focus */
+.social-icons a:hover,
+.social-icons a:focus {
+    background: rgba(255, 255, 255, 0.14);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+    #hero h1 {
+        font-size: 2rem;
+    }
+
+    .navbar-collapse {
+        background: #343a40; /* make collapsed menu readable */
+    }
+
+    .fullpage {
+        padding: 1.25rem;
+        height: auto;
+        min-height: calc(100vh - 70px);
+    }
+
+    section:not(.fullpage) {
+        margin: 1.25rem 0;
+    }
+}
+
+@media (min-width: 992px) {
+    .social-icons a {
+        width: 48px;
+        height: 48px;
+    }
+    .social-icons a svg {
+        width: 24px;
+        height: 24px;
+    }
+}
